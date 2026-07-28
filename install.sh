@@ -5,7 +5,7 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="$HOME/.config"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 
-CONFIGS=(hypr noctalia kitty matugen)
+CONFIGS=(hypr noctalia kitty fastfetch)
 
 mkdir -p "$BACKUP_DIR"
 
