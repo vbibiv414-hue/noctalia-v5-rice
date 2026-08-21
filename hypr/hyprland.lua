@@ -36,8 +36,8 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal    = "kitty"
-local fileManager = "dolphin"
+local terminal    = "alacritty"
+local fileManager = "nautilus"
 local menu = "hyprlauncher"
 
 
@@ -52,6 +52,15 @@ local menu = "hyprlauncher"
  hl.on("hyprland.start", function()
    hl.exec_cmd("noctalia")
    hl.exec_cmd("python3 ~/scripts/infinite_desktop_core.py 1.6 > /tmp/infinite-desktop.log 2>&1")
+   hl.exec_cmd("brightnessctl set 100%")
+   hl.exec_cmd("fcitx5 -d")
+   hl.exec_cmd("/usr/lib/xdg-desktop-portal-hyprland")
+   hl.exec_cmd("/usr/lib/xdg-desktop-portal")
+   hl.exec_cmd("dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+   hl.exec_cmd("pipewire")
+   hl.exec_cmd("pipewire-pulse")
+   hl.exec_cmd("wireplumber")
+   hl.exec_cmd("hyprpm reload -n")
  end)
 
 
@@ -64,7 +73,11 @@ local menu = "hyprlauncher"
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-
+hl.env("GTK_IM_MODULE", "fcitx")
+hl.env("QT_IM_MODULE", "fcitx")
+hl.env("XMODIFIERS", "@im=fcitx")
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("XDG_SESSION_TYPE", "wayland")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -108,7 +121,7 @@ hl.config({
         -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
         allow_tearing = false,
 
-        layout = "dwindle",
+        layout = "scrolling",
     },
 
     decoration = {
@@ -341,6 +354,8 @@ hl.bind(mainMod .. " + CTRL + right", hl.dsp.exec_cmd("python3 ~/scripts/resize_
 hl.bind(mainMod .. " + CTRL + up",    hl.dsp.exec_cmd("python3 ~/scripts/resize_window.py up"),    { repeating = true })
 hl.bind(mainMod .. " + CTRL + down",  hl.dsp.exec_cmd("python3 ~/scripts/resize_window.py down"),  { repeating = true })
 
+-- scrolloverview
+hl.bind("SUPER + g", function() hl.plugin.scrolloverview.overview("toggle") end)
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -393,4 +408,4 @@ hl.window_rule({
 })
 
 -- For Noctalia Color templates
-require("noctalia").apply_theme()
+-- require("noctalia").apply_theme()
